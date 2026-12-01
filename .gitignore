@@ -38,3 +38,6 @@ out/
 
 ### password ###
 *.iml
+
+### env ###
+.env
