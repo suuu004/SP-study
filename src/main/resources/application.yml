@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: demo
+
+  profiles:
+    default: local
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    validate-migration-naming: true
