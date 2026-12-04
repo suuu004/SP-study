@@ -28,7 +28,6 @@ CREATE TABLE product (
                          release_status VARCHAR(20) NOT NULL DEFAULT 'RELEASED',
                          released_at DATE,
                          official_price NUMERIC(12, 2),
-                         currency CHAR(3),
                          official_url VARCHAR(2048),
                          main_image_url VARCHAR(2048),
                          created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -64,10 +63,7 @@ CREATE TABLE collection_item (
                                  user_id BIGINT NOT NULL,
                                  product_id BIGINT NOT NULL,
                                  quantity INTEGER NOT NULL DEFAULT 1,
-                                 item_condition VARCHAR(20) NOT NULL,
                                  visibility VARCHAR(20) NOT NULL DEFAULT 'PRIVATE',
-                                 memo TEXT,
-                                 purchased_price NUMERIC(12, 2),
                                  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
                                  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -76,12 +72,6 @@ CREATE TABLE collection_item (
 
                                  CONSTRAINT fk_collection_item_product
                                      FOREIGN KEY (product_id) REFERENCES product(id),
-
-                                 CONSTRAINT ck_collection_item_quantity
-                                     CHECK (quantity > 0),
-
-                                 CONSTRAINT ck_collection_item_condition
-                                     CHECK (item_condition IN ('NEW', 'OPENED', 'USED')),
 
                                  CONSTRAINT ck_collection_item_visibility
                                      CHECK (visibility IN ('PUBLIC', 'PRIVATE')),
