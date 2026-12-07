@@ -18,7 +18,7 @@ public class User extends BaseEntity {
     private String email;
     @Column(nullable = false, length = 50)
     private String nickname;
-    @Column(name="password_hash", nullable = false, length = 255)
+    @Column(name="password_hash", length = 255)
     private String passwordHash;
 
     public User(String email, String nickname, String passwordHash) {

@@ -23,7 +23,7 @@ import java.time.Instant;
 )
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Oauth_account{
+public class OAuthAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
