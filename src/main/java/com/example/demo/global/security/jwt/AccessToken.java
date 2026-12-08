@@ -1,4 +1,9 @@
 package com.example.demo.global.security.jwt;
 
-public record AccessToken() {
+import java.time.Instant;
+
+public record AccessToken(
+        String value,
+        Instant expiresAt
+) {
 }
