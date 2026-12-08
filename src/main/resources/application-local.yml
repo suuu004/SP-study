@@ -20,3 +20,11 @@ spring:
               - openid
               - profile
               - email
+
+app:
+  jwt:
+    issuer: goodscope  # JWT 발급자 이름
+    access-token-expiration: PT30M  # 30분
+    refresh-token-expiration: P14D   # 14일
+    private-key-path: ${JWT_PRIVATE_KEY_PATH}
+    public-key-path: ${JWT_PUBLIC_KEY_PATH}
