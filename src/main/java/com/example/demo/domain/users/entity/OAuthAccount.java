@@ -43,9 +43,9 @@ public class OAuthAccount {
     @Column(name="created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    /*Oauth_account(User user, OAuthProvider provider, String providerSubject) {
+    OAuthAccount(User user, OAuthProvider provider, String providerSubject) {
         this.user = user;
         this.provider = provider;
         this.providerSubject = providerSubject;
-    }*/
+    }
 }
