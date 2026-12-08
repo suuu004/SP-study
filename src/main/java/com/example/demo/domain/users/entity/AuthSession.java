@@ -57,11 +57,18 @@ public class AuthSession extends BaseEntity {
     ){
         return new AuthSession(user, refreshTokenHash, expiresAt, userAgent);
     }
-    public void revoke(){
-        this.revokedAt = Instant.now();
+    public void revoke(Instant now){   // 재발급 시키기?
+        this.revokedAt = now;
     }
-    public void updateLastUsedAt(){
-        this.lastUsedAt = Instant.now();
+    public void updateLastUsedAt(Instant now){
+        this.lastUsedAt = now;
     }
+    public boolean isExpired(Instant now){  // 만료 되었는지
+        return !expiresAt.isAfter(now);
+    }
+    public boolean isRevoked(){  // 재발급 되었는지
+        return revokedAt != null;
+    }
+
 
 }
