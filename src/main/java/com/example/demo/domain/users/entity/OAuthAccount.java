@@ -5,6 +5,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
 import java.time.Instant;
 
 @Entity
@@ -22,6 +24,7 @@ import java.time.Instant;
         }
 )
 @Getter
+@EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class OAuthAccount {
     @Id
@@ -43,7 +46,7 @@ public class OAuthAccount {
     @Column(name="created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    OAuthAccount(User user, OAuthProvider provider, String providerSubject) {
+    public OAuthAccount(User user, OAuthProvider provider, String providerSubject) {
         this.user = user;
         this.provider = provider;
         this.providerSubject = providerSubject;

@@ -21,9 +21,17 @@ public class User extends BaseEntity {
     @Column(name="password_hash", length = 255)
     private String passwordHash;
 
-    public User(String email, String nickname, String passwordHash) {
+    private User(String email, String nickname, String passwordHash) {
         this.email = email;
         this.nickname = nickname;
         this.passwordHash = passwordHash;
+    }
+
+    public static User createOAuthUser(String email, String nickname) {  // oauth를 통해 계정 생성할 때 사용
+        return new User(email, nickname, null);
+    }
+
+    public static User createLocalUser(String email, String nickname, String encodedPassword) {
+        return new User(email, nickname, encodedPassword);
     }
 }
