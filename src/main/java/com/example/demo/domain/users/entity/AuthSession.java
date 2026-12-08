@@ -11,16 +11,16 @@ import java.time.Instant;
 @Entity
 @Getter
 @Table(
-        name="user_session",
+        name="auth_session",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name="uk_user_session_fresh_token_hash",
+                        name="uk_auth_session_fresh_token_hash",
                         columnNames = "refresh_token_hash"
                 )
         }
 )
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class UserSession extends BaseEntity {
+public class AuthSession extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name="user_id", nullable = false)
     private User user;
@@ -37,5 +37,31 @@ public class UserSession extends BaseEntity {
     @Column(name = "user_agent", length = 255)
     private String userAgent;
 
+    private AuthSession(
+            User user,
+            String refreshTokenHash,
+            Instant expiresAt,
+            String userAgent
+    ) {
+        this.user = user;
+        this.refreshTokenHash = refreshTokenHash;
+        this.expiresAt = expiresAt;
+        this.userAgent = userAgent;
+    }
+
+    public static AuthSession issue(
+            User user,
+            String refreshTokenHash,
+            Instant expiresAt,
+            String userAgent
+    ){
+        return new AuthSession(user, refreshTokenHash, expiresAt, userAgent);
+    }
+    public void revoke(){
+        this.revokedAt = Instant.now();
+    }
+    public void updateLastUsedAt(){
+        this.lastUsedAt = Instant.now();
+    }
 
 }
