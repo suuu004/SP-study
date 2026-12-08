@@ -28,11 +28,11 @@ public class AuthTokenService {
     private final SecureRandom secureRandom = new SecureRandom();  //  256비트 이상 난수 생성 위해
 
     @Transactional
-    public TokenPair issue(User user, String userAgent){
+    public TokenPair issue(User user, String userAgent){  // 로그인 성공 시 토큰 발급
         Instant now = Instant.now();
-        AccessToken accessToken = jwtTokenProvider.createAccessToken(user);
+        AccessToken accessToken = jwtTokenProvider.createAccessToken(user); // access 발급
 
-        String refreshToken = generateRefreshToken();
+        String refreshToken = generateRefreshToken();  // refresh 발급
         AuthSession authSession = AuthSession.issue(
                 user,
                 hash(refreshToken),   // 랜덤으로 생성된 refresh의 해시값 저장
@@ -44,10 +44,10 @@ public class AuthTokenService {
         return new TokenPair(accessToken, refreshToken);
     }
     @Transactional
-    public TokenPair reissue(String refreshToken, String userAgent){
+    public TokenPair reissue(String refreshToken, String userAgent){   // access 만료 후 재발급
         Instant now = Instant.now();
         AuthSession authSession = authSessionRepository
-                .findByRefreshTokenHash(hash(refreshToken))
+                .findByRefreshTokenHash(hash(refreshToken))  // 쿠킬 받은 원본 refresh 검증
                 .orElseThrow(()-> new BusinessException(ErrorCode.INVALID_REFRESH_TOKEN));
         if(authSession.isRevoked() || authSession.isExpired(now)){
             throw new BusinessException(ErrorCode.INVALID_REFRESH_TOKEN);
