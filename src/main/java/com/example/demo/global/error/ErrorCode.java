@@ -18,6 +18,12 @@ public enum ErrorCode {
     // 회원
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "해당 유저를 찾을 수 없습니다."),
 
+    // 상품
+    PRODUCT_NOT_FOUND(HttpStatus.NOT_FOUND, "해당 상품을 찾을 수 없습니다."),
+
+    // 내 컬렉션
+    COLLECTION_ARLEADY_EXISTS(HttpStatus.CONFLICT, "이미 내 컬렉션에 등록된 상품입니다."),
+
     // 토큰
     INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "유효하지 않거나 만료된 토큰입니다.");
 
