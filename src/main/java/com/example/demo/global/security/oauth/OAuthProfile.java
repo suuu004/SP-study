@@ -20,7 +20,7 @@ public record OAuthProfile(
 
         return switch(provider){
             case GOOGLE -> fromGoogle(attributes);
-            case KAKAO -> throw new UnsupportedOperationException("아직 KAKAO는 미구현");
+            case KAKAO -> fromKakao(attributes);
             case APPLE ->  throw new UnsupportedOperationException("아직 APPLE도 미구현");
         };
     }
@@ -30,6 +30,15 @@ public record OAuthProfile(
                 requiredValue(attributes, "sub"),
                 stringValue(attributes, "email"),
                 stringValue(attributes, "name")
+        );
+    }
+
+    private static OAuthProfile fromKakao(Map<String,Object> attributes){
+        return new OAuthProfile(
+                OAuthProvider.KAKAO,
+                (String) attributes.get("sub"),
+                (String) attributes.get("email"),
+                (String) attributes.get("nickname")
         );
     }
     private static String requiredValue(Map<String,Object> attributes, String key){
