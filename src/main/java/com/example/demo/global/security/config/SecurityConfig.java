@@ -5,6 +5,7 @@ import com.example.demo.global.security.oauth.OAuth2LoginSuccessHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -19,7 +20,10 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/api/v1/auth/reissue"))
+                        .ignoringRequestMatchers(
+                                "/api/v1/auth/reissue",
+                                "/api/v1/collections"
+                        ))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(  // 로그인 없이 허용할 것
                                 "/error",
@@ -37,6 +41,9 @@ public class SecurityConfig {
                                 .oidcUserService(customOidcUserService)
                         )
                         .successHandler(oauth2LoginSuccessHandler)
+                )
+                .oauth2ResourceServer(oauth2 -> oauth2
+                        .jwt(Customizer.withDefaults())
                 )
                 .build();
     }
