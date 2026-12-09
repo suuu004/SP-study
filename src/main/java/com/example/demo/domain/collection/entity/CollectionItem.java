@@ -35,7 +35,7 @@ public class CollectionItem extends BaseEntity {
     @Column
     private String memo;
 
-    public CollectionItem(
+    private CollectionItem(
             User user,
             Product product,
             Integer quantity,
@@ -45,5 +45,14 @@ public class CollectionItem extends BaseEntity {
         this.product = product;
         this.quantity = quantity;
         this.memo = memo;
+    }
+
+    public static CollectionItem create(
+            User user,
+            Product product,
+            Integer quantity,
+            String memo
+    ){
+        return new CollectionItem(user,product,quantity,memo);
     }
 }

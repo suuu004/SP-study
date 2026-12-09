@@ -11,4 +11,6 @@ import java.util.List;
 public interface CollectionRepository extends JpaRepository<CollectionItem,Long> {
     @EntityGraph(attributePaths = "product")
     List<CollectionItem> findByUserId(Long userId);
+
+    boolean existsByUserIdAndProductId(Long userId, Long productId);
 }
