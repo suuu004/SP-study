@@ -4,18 +4,16 @@ import com.example.demo.domain.users.entity.User;
 import com.example.demo.domain.users.service.OAuthLoginService;
 import com.example.demo.global.security.jwt.AuthTokenService;
 import com.example.demo.global.security.jwt.JwtProperties;
+import com.example.demo.global.security.jwt.RefreshTokenCookieManager;
 import com.example.demo.global.security.jwt.TokenPair;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
-
 import java.io.IOException;
 
 @Component
@@ -25,6 +23,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
     private final OAuthLoginService oAuthLoginService;
     private final AuthTokenService authTokenService;
     private final JwtProperties jwtProperties;
+    private final RefreshTokenCookieManager refreshTokenCookieManager;
 
     @Override
     public void onAuthenticationSuccess(
@@ -41,24 +40,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         User user = oAuthLoginService.loginOrSignup(profile);
         TokenPair tokenPair = authTokenService.issue(user, request.getHeader("User-Agent")); // 토큰 발급
 
-        addRefreshTokenCookie(response, tokenPair.refreshToken());   // Refresh 토큰을 HttpOnly cookie로 전달
+        refreshTokenCookieManager.add(response, tokenPair.refreshToken());   // Refresh 토큰을 HttpOnly cookie로 전달
         getRedirectStrategy().sendRedirect(request, response, "/api/v1/health");  // 일단 임시로 보냄
-    }
-    private void addRefreshTokenCookie(
-            HttpServletResponse response,
-            String refreshToken
-    ){
-        ResponseCookie cookie = ResponseCookie.from("refresh_token", refreshToken)
-                .httpOnly(true)
-                .secure(false)  // 로컬 http 개발용 -> 운영 https에서는 true
-                .sameSite("Lax")
-                .path("/api/v1/auth")
-                .maxAge(jwtProperties.refreshTokenExpiration())
-                .build();
-
-        response.addHeader(
-                HttpHeaders.SET_COOKIE,
-                cookie.toString()
-        );
     }
 }
