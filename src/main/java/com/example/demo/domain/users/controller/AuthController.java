@@ -1,7 +1,7 @@
 package com.example.demo.domain.users.controller;
 
 import com.example.demo.domain.users.dto.AccessTokenResponse;
-import com.example.demo.domain.users.success.AuthSuccessCode;
+import com.example.demo.domain.users.code.AuthSuccessCode;
 import com.example.demo.global.api.ApiResponse;
 import com.example.demo.global.error.BusinessException;
 import com.example.demo.global.error.ErrorCode;
