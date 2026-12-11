@@ -13,4 +13,5 @@ public interface CollectionRepository extends JpaRepository<CollectionItem,Long>
     List<CollectionItem> findByUserId(Long userId);
 
     boolean existsByUserIdAndProductId(Long userId, Long productId);
+    void deleteAllByUser_Id(Long userId);
 }

@@ -10,4 +10,6 @@ import java.util.Optional;
 public interface AuthSessionRepository extends JpaRepository<AuthSession,Long> {
     Optional<AuthSession> findByRefreshTokenHash(String refreshTokenHash);  // RT 재발급 요청 시
     List<AuthSession> findAllByUser_IdAndRevokedAtIsNull(Long userId); // 내 로그인 기기 목록 -> 모든 기기 로그아웃 처리
+
+    void deleteAllByUser_Id(Long userId);
 }
