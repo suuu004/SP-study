@@ -1,7 +1,6 @@
 package com.example.demo.domain.users.controller;
 
 import com.example.demo.domain.users.code.AuthSuccessCode;
-import com.example.demo.domain.users.entity.User;
 import com.example.demo.domain.users.service.UserService;
 import com.example.demo.global.api.ApiResponse;
 import com.example.demo.global.security.jwt.RefreshTokenCookieManager;

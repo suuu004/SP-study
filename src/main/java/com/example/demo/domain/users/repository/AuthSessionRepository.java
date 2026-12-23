@@ -1,10 +1,10 @@
 package com.example.demo.domain.users.repository;
 
 import com.example.demo.domain.users.entity.AuthSession;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AuthSessionRepository extends JpaRepository<AuthSession,Long> {

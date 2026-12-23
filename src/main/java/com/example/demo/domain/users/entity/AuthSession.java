@@ -2,11 +2,10 @@ package com.example.demo.domain.users.entity;
 
 import com.example.demo.global.entity.BaseEntity;
 import jakarta.persistence.*;
+import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-
-import java.time.Instant;
 
 @Entity
 @Getter
