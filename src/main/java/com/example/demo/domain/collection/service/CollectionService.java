@@ -11,9 +11,10 @@ import com.example.demo.domain.users.entity.User;
 import com.example.demo.domain.users.repository.UserRepository;
 import com.example.demo.global.error.BusinessException;
 import com.example.demo.global.error.ErrorCode;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor

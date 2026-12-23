@@ -1,11 +1,11 @@
 package com.example.demo.domain.collection.repository;
 
 import com.example.demo.domain.collection.entity.CollectionItem;
+import java.util.List;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 
 @Repository
 public interface CollectionRepository extends JpaRepository<CollectionItem,Long> {
