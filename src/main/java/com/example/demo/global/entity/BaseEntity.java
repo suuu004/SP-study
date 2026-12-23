@@ -1,11 +1,11 @@
 package com.example.demo.global.entity;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 import lombok.Getter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-import java.time.Instant;
 
 @Getter
 @MappedSuperclass // 이 클래스는 다른 엔티티가 상속해서 컬럼만 상속받음

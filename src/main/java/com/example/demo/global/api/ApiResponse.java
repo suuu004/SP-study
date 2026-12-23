@@ -1,10 +1,8 @@
 package com.example.demo.global.api;
 
-
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
-import java.util.List;
 
 public record ApiResponse<T>(
         boolean success,
