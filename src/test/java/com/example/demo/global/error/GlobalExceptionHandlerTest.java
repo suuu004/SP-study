@@ -1,11 +1,11 @@
 package com.example.demo.global.error;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import com.example.demo.global.api.ApiResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class GlobalExceptionHandlerTest {
 
