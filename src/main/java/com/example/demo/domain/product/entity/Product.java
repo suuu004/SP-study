@@ -2,11 +2,11 @@ package com.example.demo.domain.product.entity;
 
 import com.example.demo.global.entity.BaseEntity;
 import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name="product")

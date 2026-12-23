@@ -2,11 +2,11 @@ package com.example.demo.domain.product.service;
 
 import com.example.demo.domain.product.dto.ProductResponse;
 import com.example.demo.domain.product.repository.ProductRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
