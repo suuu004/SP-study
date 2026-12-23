@@ -1,11 +1,10 @@
 package com.example.demo.global.security.jwt;
 
 import com.example.demo.domain.users.entity.User;
+import java.time.Instant;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.jwt.*;
 import org.springframework.stereotype.Service;
-
-import java.time.Instant;
 
 // Access Token 생성 & 검증
 @Service
