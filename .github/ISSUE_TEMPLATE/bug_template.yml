@@ -8,7 +8,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## 🐛 Bug Report
+        ### 🐛 Bug Report
+        
         버그를 재현하고 수정할 수 있도록 정보를 작성해 주세요.
 
   - type: textarea
