@@ -8,7 +8,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        ## ✨ Feature Request
+        
+        ### ✨ Feature Request
         개발할 기능과 작업 내용을 작성해 주세요.
 
   - type: textarea
